@@ -1,0 +1,71 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  body { @apply bg-canvas text-ink font-sans antialiased; font-size: 15px; line-height: 1.55; }
+  h1, h2, h3, h4 { @apply font-display text-ink; line-height: 1.15; letter-spacing: -0.01em; }
+  /* Wrap long words only when they can't fit; don't let containers shrink to one character wide. */
+  p, li, td, th, dd, dt, span, a, label, button, h1, h2, h3 { overflow-wrap: break-word; }
+  .wrap-anywhere, .wrap-anywhere * { overflow-wrap: anywhere; }
+  img, svg, video { max-width: 100%; }
+  :focus-visible { outline: 2.5px solid #D6246E; outline-offset: 2px; border-radius: 6px; }
+  [dir='rtl'] body { line-height: 1.7; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex min-h-[42px] max-w-full items-center justify-center gap-2 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 text-center; }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-ink-soft; }
+  .btn-signal { @apply btn bg-signal text-white hover:bg-signal-dark; }
+  .btn-harbor { @apply btn bg-harbor text-white hover:bg-harbor-dark; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink/40; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .btn-sm { @apply min-h-[34px] px-3 py-1.5 text-[13px]; }
+  .input { @apply block w-full min-w-0 rounded-ctl border border-line bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .card { @apply min-w-0 rounded-card border border-line bg-white; }
+  .chip { @apply inline-flex max-w-full items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-medium text-muted; }
+  .badge-sale { @apply inline-flex items-center rounded-md bg-signal px-1.5 py-0.5 text-[11px] font-semibold text-white; }
+  .table-wrap { @apply w-full overflow-x-auto rounded-card border border-line bg-white; }
+  .table { @apply w-full min-w-[640px] border-collapse text-sm; }
+  .table th { @apply border-b border-line bg-canvas px-3 py-2.5 text-start font-semibold text-muted; }
+  .table td { @apply border-b border-line px-3 py-2.5 align-top; }
+  .table th, .table td { min-width: 4.5rem; }
+  .table tr:last-child td { @apply border-b-0; }
+
+  /* Delivery ticket: the one signature motif, used for order summaries and tracking. */
+  .ticket { @apply relative min-w-0 rounded-ticket border border-ink/15 bg-white; }
+  .ticket-tear { @apply relative my-0 h-0 border-t-2 border-dashed border-line; }
+  .ticket-tear::before, .ticket-tear::after { content: ''; @apply absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border border-ink/15 bg-canvas; }
+  .ticket-tear::before { inset-inline-start: -11px; clip-path: inset(0 0 0 50%); }
+  .ticket-tear::after { inset-inline-end: -11px; clip-path: inset(0 50% 0 0); }
+  [dir='rtl'] .ticket-tear::before { clip-path: inset(0 50% 0 0); }
+  [dir='rtl'] .ticket-tear::after { clip-path: inset(0 0 0 50%); }
+
+  .md { @apply min-w-0 text-[15px] leading-relaxed; overflow-wrap: anywhere; }
+  .md p { @apply my-2 first:mt-0 last:mb-0; }
+  .md ul { @apply my-2 list-disc ps-5; }
+  .md ol { @apply my-2 list-decimal ps-5; }
+  .md li { @apply my-0.5; }
+  .md strong { @apply font-semibold; }
+  .md a { @apply text-harbor underline underline-offset-2 break-all; }
+  .md code { @apply rounded bg-canvas px-1 py-0.5 text-[13px]; }
+  .md table { @apply my-2 block w-full overflow-x-auto border-collapse text-sm; }
+  .md th, .md td { @apply border border-line px-2 py-1 text-start; }
+  .md h1, .md h2, .md h3 { @apply mb-1 mt-3 text-base font-semibold; }
+}

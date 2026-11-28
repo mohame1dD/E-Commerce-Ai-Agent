@@ -1,0 +1,32 @@
+# NovaShip: PostgreSQL + pgvector, FastAPI backend, React frontend (nginx). Open http://localhost:8080
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: novaship
+      POSTGRES_PASSWORD: novaship
+      POSTGRES_DB: novaship
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novaship"]
+      interval: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://novaship:novaship@db:5432/novaship
+      UPLOAD_DIR: /data/uploads
+      CORS_ORIGINS: http://localhost:8080
+    volumes: ["uploads:/data/uploads"]
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+volumes:
+  pgdata:
+  uploads:

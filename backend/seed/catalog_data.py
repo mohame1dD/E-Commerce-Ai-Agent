@@ -1,0 +1,202 @@
+"""Synthetic catalog templates. All brands, lines and products are fictional."""
+
+COLORS = {
+    "Black": "#111111", "White": "#F5F5F2", "Navy": "#1F2A44", "Blue": "#2F6FD6", "Light Blue": "#9CC3E6",
+    "Grey": "#8A8D91", "Charcoal": "#3A3D42", "Beige": "#D9C7A7", "Camel": "#B8894F", "Brown": "#6B4428",
+    "Olive": "#5E6B3A", "Green": "#2E7D4F", "Red": "#C0392B", "Burgundy": "#7A1F2B", "Pink": "#E8A0B4",
+    "Lilac": "#B7A3D6", "Yellow": "#E9C23F", "Orange": "#E07B39", "Cream": "#EFE6D2", "Silver": "#BFC3C7",
+    "Gold": "#C9A646", "Teal": "#2A8C8C",
+}
+
+APPAREL = ["XS", "S", "M", "L", "XL", "XXL"]
+WOMEN_SHOES = ["36", "37", "38", "39", "40", "41"]
+MEN_SHOES = ["40", "41", "42", "43", "44", "45"]
+UNI_SHOES = ["37", "38", "39", "40", "41", "42", "43", "44"]
+ONE = ["One Size"]
+
+# (type, gender, sizes, price_min, price_max, occasions, keywords, palette, silhouette)
+CATEGORIES = {
+    "mens-clothing": ("Men's Clothing", [
+        ("Bomber Jacket", "men", APPAREL, 32, 79, ["casual", "university", "travel"], "jacket outerwear bomber zip", ["Black", "Olive", "Navy", "Blue"], "jacket"),
+        ("Denim Jacket", "men", APPAREL, 35, 69, ["casual", "university"], "jacket denim jean outerwear", ["Blue", "Light Blue", "Black"], "jacket"),
+        ("Puffer Jacket", "men", APPAREL, 45, 119, ["winter", "travel", "casual"], "jacket puffer padded warm winter coat", ["Black", "Navy", "Olive", "Red"], "jacket"),
+        ("Windbreaker", "men", APPAREL, 24, 49, ["outdoor", "travel", "sport"], "jacket windbreaker light rain shell", ["Black", "Blue", "Orange", "Green"], "jacket"),
+        ("Oxford Shirt", "men", APPAREL, 18, 42, ["office", "smart casual", "university"], "shirt button-down cotton oxford", ["White", "Light Blue", "Pink", "Navy"], "shirt"),
+        ("Linen Shirt", "men", APPAREL, 22, 48, ["summer", "wedding", "vacation"], "shirt linen breathable summer", ["White", "Beige", "Light Blue", "Olive"], "shirt"),
+        ("Crew Neck T-Shirt", "men", APPAREL, 8, 22, ["casual", "university", "everyday"], "tshirt tee basic cotton", ["Black", "White", "Grey", "Navy", "Olive"], "tshirt"),
+        ("Pullover Hoodie", "men", APPAREL, 22, 52, ["casual", "university", "lounge"], "hoodie sweatshirt fleece comfortable", ["Black", "Grey", "Navy", "Olive"], "hoodie"),
+        ("Slim Jeans", "men", ["28", "30", "32", "34", "36"], 25, 59, ["casual", "university"], "jeans denim pants trousers slim", ["Blue", "Black", "Light Blue"], "pants"),
+        ("Chino Trousers", "men", ["28", "30", "32", "34", "36"], 22, 49, ["office", "smart casual"], "chinos trousers pants cotton", ["Beige", "Navy", "Olive", "Black"], "pants"),
+        ("Tailored Blazer", "men", APPAREL, 55, 129, ["wedding", "office", "formal"], "blazer suit jacket formal tailored", ["Navy", "Charcoal", "Black", "Beige"], "blazer"),
+        ("Two-Piece Suit", "men", APPAREL, 99, 219, ["wedding", "formal", "office"], "suit formal wedding tailored two piece", ["Navy", "Charcoal", "Black"], "blazer"),
+        ("Knit Sweater", "men", APPAREL, 24, 58, ["winter", "smart casual"], "sweater knit jumper wool warm", ["Cream", "Navy", "Burgundy", "Grey"], "hoodie"),
+        ("Pique Polo", "men", APPAREL, 15, 35, ["smart casual", "summer"], "polo shirt pique collar", ["White", "Navy", "Black", "Green"], "tshirt"),
+    ]),
+    "womens-clothing": ("Women's Clothing", [
+        ("Midi Wrap Dress", "women", APPAREL, 26, 64, ["wedding", "party", "date night"], "dress midi wrap floral", ["Black", "Burgundy", "Green", "Pink"], "dress"),
+        ("Maxi Dress", "women", APPAREL, 29, 79, ["wedding", "vacation", "summer"], "dress maxi long flowy", ["Blue", "Lilac", "Cream", "Red"], "dress"),
+        ("Satin Slip Dress", "women", APPAREL, 32, 72, ["party", "wedding", "date night"], "dress satin slip evening", ["Black", "Gold", "Burgundy", "Silver"], "dress"),
+        ("Cocktail Dress", "women", APPAREL, 39, 99, ["party", "wedding", "formal"], "dress cocktail formal evening", ["Black", "Red", "Navy", "Teal"], "dress"),
+        ("Silk-Feel Blouse", "women", APPAREL, 18, 44, ["office", "smart casual"], "blouse top shirt satin", ["White", "Cream", "Black", "Pink"], "shirt"),
+        ("Ribbed Knit Top", "women", APPAREL, 10, 26, ["casual", "university", "everyday"], "top knit ribbed fitted", ["Black", "White", "Beige", "Lilac"], "tshirt"),
+        ("Pleated Midi Skirt", "women", APPAREL, 19, 45, ["office", "party"], "skirt midi pleated", ["Black", "Beige", "Green", "Silver"], "skirt"),
+        ("High-Rise Mom Jeans", "women", ["24", "26", "28", "30", "32"], 24, 55, ["casual", "university"], "jeans denim mom high-rise pants", ["Blue", "Light Blue", "Black"], "pants"),
+        ("Cropped Denim Jacket", "women", APPAREL, 29, 62, ["casual", "university"], "jacket denim cropped outerwear", ["Blue", "Black", "White"], "jacket"),
+        ("Belted Trench Coat", "women", APPAREL, 59, 139, ["office", "travel", "winter"], "coat trench belted outerwear jacket", ["Camel", "Beige", "Black"], "jacket"),
+        ("Oversized Blazer", "women", APPAREL, 39, 89, ["office", "smart casual", "wedding"], "blazer oversized jacket tailored", ["Black", "Beige", "Pink", "Grey"], "blazer"),
+        ("Soft Cardigan", "women", APPAREL, 19, 46, ["casual", "university", "lounge"], "cardigan knit sweater soft", ["Cream", "Grey", "Pink", "Brown"], "hoodie"),
+        ("Wide-Leg Jumpsuit", "women", APPAREL, 29, 69, ["party", "summer", "vacation"], "jumpsuit wide leg one piece", ["Black", "Olive", "Navy", "Red"], "dress"),
+        ("Faux Leather Jacket", "women", APPAREL, 38, 85, ["casual", "party", "date night"], "jacket faux leather biker moto", ["Black", "Brown", "Burgundy"], "jacket"),
+    ]),
+    "shoes": ("Shoes", [
+        ("Road Running Shoes", "unisex", UNI_SHOES, 39, 119, ["sport", "running", "gym"], "running shoes trainers sneakers cushioned road", ["Black", "White", "Blue", "Grey", "Red"], "shoe"),
+        ("Trail Running Shoes", "unisex", UNI_SHOES, 49, 129, ["sport", "running", "outdoor"], "trail running shoes grip outdoor", ["Black", "Olive", "Orange", "Grey"], "shoe"),
+        ("Canvas Sneakers", "unisex", UNI_SHOES, 22, 55, ["casual", "university", "everyday"], "sneakers canvas low-top trainers", ["White", "Black", "Navy", "Red"], "shoe"),
+        ("Leather Loafers", "men", MEN_SHOES, 45, 110, ["office", "wedding", "formal"], "loafers leather slip-on formal shoes", ["Black", "Brown", "Camel"], "shoe"),
+        ("Oxford Dress Shoes", "men", MEN_SHOES, 55, 129, ["wedding", "formal", "office"], "oxford dress shoes formal leather lace-up", ["Black", "Brown"], "shoe"),
+        ("Chelsea Boots", "unisex", UNI_SHOES, 49, 119, ["winter", "casual", "smart casual"], "boots chelsea ankle leather", ["Black", "Brown", "Camel"], "boot"),
+        ("Block Heel Sandals", "women", WOMEN_SHOES, 26, 69, ["wedding", "party", "summer"], "heels sandals block heel strappy", ["Black", "Gold", "Beige", "Silver"], "heel"),
+        ("Pointed Pumps", "women", WOMEN_SHOES, 32, 79, ["office", "wedding", "formal"], "pumps heels pointed stiletto", ["Black", "Red", "Beige"], "heel"),
+        ("Slide Sandals", "unisex", UNI_SHOES, 12, 32, ["summer", "vacation", "lounge"], "slides sandals flip flops pool", ["Black", "White", "Beige"], "shoe"),
+    ]),
+    "bags": ("Bags", [
+        ("Everyday Backpack", "unisex", ONE, 24, 69, ["university", "travel", "everyday"], "backpack school laptop rucksack", ["Black", "Grey", "Navy", "Olive"], "backpack"),
+        ("Canvas Tote", "unisex", ONE, 12, 36, ["everyday", "university", "beach"], "tote bag canvas shopper", ["Cream", "Black", "Beige"], "tote"),
+        ("Mini Crossbody Bag", "women", ONE, 19, 55, ["party", "everyday", "travel"], "crossbody bag shoulder purse mini", ["Black", "Beige", "Pink", "Brown"], "crossbody"),
+        ("Laptop Messenger Bag", "unisex", ONE, 35, 89, ["office", "university"], "laptop bag messenger briefcase", ["Black", "Brown", "Grey"], "tote"),
+        ("Beaded Evening Clutch", "women", ONE, 22, 59, ["wedding", "party", "formal"], "clutch evening bag beaded", ["Gold", "Silver", "Black"], "crossbody"),
+        ("Weekender Duffel", "unisex", ONE, 39, 99, ["travel", "gym"], "duffel weekender travel gym bag", ["Black", "Olive", "Navy", "Camel"], "tote"),
+        ("Belt Bag", "unisex", ONE, 14, 38, ["travel", "sport", "everyday"], "belt bag fanny pack waist", ["Black", "Olive", "Beige"], "crossbody"),
+    ]),
+    "accessories": ("Accessories", [
+        ("Wool Blend Scarf", "unisex", ONE, 12, 34, ["winter", "gift"], "scarf wool warm winter", ["Grey", "Camel", "Burgundy", "Navy"], "scarf"),
+        ("Leather Belt", "men", ["S", "M", "L", "XL"], 14, 39, ["office", "gift", "everyday"], "belt leather buckle", ["Black", "Brown"], "belt"),
+        ("Polarized Sunglasses", "unisex", ONE, 15, 49, ["summer", "vacation", "gift"], "sunglasses polarized uv400 shades", ["Black", "Brown", "Gold"], "glasses"),
+        ("Minimalist Watch", "unisex", ONE, 29, 99, ["gift", "office", "everyday"], "watch analog minimalist wrist", ["Black", "Silver", "Gold"], "watch"),
+        ("Baseball Cap", "unisex", ONE, 9, 24, ["casual", "sport", "summer"], "cap hat baseball", ["Black", "White", "Navy", "Beige"], "cap"),
+        ("Ribbed Beanie", "unisex", ONE, 8, 22, ["winter", "casual", "gift"], "beanie hat winter knit", ["Black", "Grey", "Burgundy", "Cream"], "cap"),
+        ("Hoop Earrings", "women", ONE, 9, 29, ["party", "gift", "everyday"], "earrings hoops jewelry", ["Gold", "Silver"], "jewel"),
+        ("Pendant Necklace", "women", ONE, 12, 39, ["gift", "party", "wedding"], "necklace pendant jewelry chain", ["Gold", "Silver"], "jewel"),
+        ("Bifold Wallet", "men", ONE, 14, 42, ["gift", "everyday"], "wallet bifold leather card holder", ["Black", "Brown"], "wallet"),
+        ("Silk-Feel Tie", "men", ONE, 12, 32, ["wedding", "office", "formal", "gift"], "tie necktie formal", ["Navy", "Burgundy", "Black", "Silver"], "tie"),
+    ]),
+    "sportswear": ("Sportswear", [
+        ("Running Shorts", "unisex", APPAREL, 12, 32, ["running", "gym", "sport"], "shorts running athletic quick-dry", ["Black", "Navy", "Grey", "Blue"], "shorts"),
+        ("High-Waist Leggings", "women", APPAREL, 16, 45, ["gym", "yoga", "running"], "leggings tights yoga high-waist", ["Black", "Navy", "Lilac", "Olive"], "pants"),
+        ("Sports Bra", "women", APPAREL, 12, 34, ["gym", "running", "yoga"], "sports bra support training", ["Black", "Pink", "White", "Teal"], "tshirt"),
+        ("Dry-Fit Training Tee", "unisex", APPAREL, 10, 29, ["gym", "running", "sport"], "training t-shirt dry fit breathable", ["Black", "Blue", "Grey", "Red"], "tshirt"),
+        ("Zip Track Jacket", "unisex", APPAREL, 25, 59, ["sport", "casual", "travel"], "track jacket zip sport", ["Black", "Navy", "Green", "Red"], "jacket"),
+        ("Joggers", "unisex", APPAREL, 18, 44, ["gym", "lounge", "university"], "joggers sweatpants track pants", ["Black", "Grey", "Navy", "Olive"], "pants"),
+        ("Gym Hoodie", "unisex", APPAREL, 22, 49, ["gym", "casual"], "hoodie gym training pullover", ["Black", "Grey", "Burgundy"], "hoodie"),
+    ]),
+    "home": ("Home", [
+        ("Knitted Throw Blanket", "unisex", ONE, 19, 55, ["home", "gift"], "blanket throw knitted sofa cozy", ["Cream", "Grey", "Beige", "Green"], "blanket"),
+        ("Linen Cushion Cover", "unisex", ["45x45 cm", "50x50 cm"], 7, 19, ["home"], "cushion cover pillow linen", ["Beige", "Olive", "Cream", "Teal"], "cushion"),
+        ("Scented Soy Candle", "unisex", ONE, 9, 26, ["gift", "home"], "candle scented soy fragrance", ["Cream", "Pink", "Green"], "candle"),
+        ("Ceramic Mug Set", "unisex", ONE, 14, 34, ["gift", "home"], "mugs ceramic coffee set kitchen", ["White", "Black", "Teal", "Beige"], "mug"),
+        ("Cotton Bed Sheet Set", "unisex", ["Single", "Double", "Queen", "King"], 29, 79, ["home"], "bed sheets cotton bedding set", ["White", "Grey", "Beige", "Blue"], "blanket"),
+        ("Bath Towel Set", "unisex", ONE, 19, 49, ["home", "gift"], "towels bath cotton absorbent set", ["White", "Grey", "Navy", "Beige"], "blanket"),
+        ("Ceramic Table Lamp", "unisex", ONE, 25, 69, ["home", "gift"], "lamp table light bedside ceramic", ["White", "Black", "Green"], "lamp"),
+        ("Woven Storage Basket", "unisex", ["Small", "Medium", "Large"], 12, 34, ["home"], "basket storage woven organizer", ["Beige", "Brown", "Cream"], "basket"),
+    ]),
+    "electronics-accessories": ("Electronics Accessories", [
+        ("Shockproof Phone Case", "unisex", ["iPhone 15", "iPhone 16", "Galaxy S24", "Pixel 9"], 9, 29, ["gift", "everyday"], "phone case cover shockproof", ["Black", "Blue", "Pink", "Green"], "phone"),
+        ("Wireless Earbuds", "unisex", ONE, 25, 89, ["gift", "sport", "travel", "university"], "earbuds wireless bluetooth headphones", ["Black", "White"], "earbuds"),
+        ("Braided USB-C Cable", "unisex", ["1 m", "2 m"], 6, 18, ["everyday"], "cable usb-c charging braided", ["Black", "White", "Grey"], "cable"),
+        ("Slim Power Bank", "unisex", ["10000 mAh", "20000 mAh"], 19, 49, ["travel", "gift", "university"], "power bank portable charger battery", ["Black", "White", "Blue"], "powerbank"),
+        ("Laptop Sleeve", "unisex", ["13 inch", "14 inch", "16 inch"], 14, 36, ["university", "office"], "laptop sleeve case padded", ["Grey", "Black", "Navy", "Pink"], "sleeve"),
+        ("Portable Bluetooth Speaker", "unisex", ONE, 24, 79, ["gift", "travel", "outdoor"], "speaker bluetooth portable waterproof", ["Black", "Blue", "Red", "Teal"], "speaker"),
+        ("Smartwatch Band", "unisex", ["S/M", "M/L"], 8, 24, ["sport", "gift"], "watch band strap smartwatch silicone", ["Black", "White", "Navy", "Pink"], "watch"),
+        ("Wireless Charging Pad", "unisex", ONE, 15, 39, ["gift", "office"], "wireless charger pad qi charging", ["Black", "White"], "powerbank"),
+        ("Adjustable Phone Stand", "unisex", ONE, 9, 25, ["office", "university"], "phone stand holder desk adjustable", ["Silver", "Black", "Grey"], "phone"),
+    ]),
+}
+
+LINES = {
+    "mens-clothing": ["Nova Basics", "Urban Drift", "Atelier N", "Northline"],
+    "womens-clothing": ["Atelier N", "Nova Muse", "Soleil", "Nova Basics"],
+    "shoes": ["StrideLab", "Nova Step", "Atelier N", "Pulse Active"],
+    "bags": ["Carry Co.", "Nova Basics", "Atelier N"],
+    "accessories": ["Atelier N", "Nova Basics", "Lumen"],
+    "sportswear": ["Pulse Active", "StrideLab"],
+    "home": ["Lumen Home", "Nova Nest"],
+    "electronics-accessories": ["VoltGear", "Nova Tech"],
+}
+
+STYLE_WORDS = {
+    "mens-clothing": ["Classic", "Relaxed", "Slim-Fit", "Essential", "Heritage", "Modern", "Lightweight", "Textured", "Everyday", "Premium"],
+    "womens-clothing": ["Elegant", "Floral", "Minimal", "Draped", "Vintage", "Chic", "Soft", "Tailored", "Romantic", "Effortless"],
+    "shoes": ["Cloud", "Swift", "Classic", "Featherlight", "Urban", "Tempo", "Comfort", "Sleek", "Grip"],
+    "bags": ["Compact", "Structured", "Soft", "Everyday", "Utility", "Classic", "Roomy"],
+    "accessories": ["Classic", "Fine", "Bold", "Minimal", "Vintage", "Everyday"],
+    "sportswear": ["Aero", "Flex", "Core", "Tempo", "Endure", "Breeze", "Power"],
+    "home": ["Cozy", "Nordic", "Woven", "Artisan", "Calm", "Coastal"],
+    "electronics-accessories": ["Pro", "Max", "Lite", "Go", "Mini", "Air", "Plus"],
+}
+
+MATERIALS = {
+    "mens-clothing": ["100% cotton", "cotton-polyester blend", "recycled polyester", "linen-cotton blend", "wool blend", "stretch denim"],
+    "womens-clothing": ["viscose", "satin-finish polyester", "cotton", "linen blend", "stretch crepe", "recycled polyester"],
+    "shoes": ["breathable mesh upper", "genuine leather upper", "vegan leather upper", "canvas upper", "suede upper"],
+    "bags": ["water-resistant nylon", "vegan leather", "heavy cotton canvas", "recycled polyester"],
+    "accessories": ["stainless steel", "genuine leather", "acetate", "wool blend", "gold-plated brass", "cotton twill"],
+    "sportswear": ["moisture-wicking polyester", "nylon-elastane", "recycled polyester", "cotton-blend fleece"],
+    "home": ["100% cotton", "stone-washed linen", "ceramic", "natural soy wax", "seagrass"],
+    "electronics-accessories": ["TPU and polycarbonate", "aluminium alloy", "braided nylon", "silicone", "ABS plastic"],
+}
+
+FEATURES = {
+    "jacket": ["two zip pockets", "ribbed cuffs", "a relaxed fit that layers easily", "a water-repellent finish", "a lined interior"],
+    "shirt": ["a button-down collar", "a curved hem", "a breathable weave", "a tailored silhouette"],
+    "tshirt": ["a reinforced neckline", "a soft hand feel", "a regular fit", "pre-shrunk fabric"],
+    "hoodie": ["a kangaroo pocket", "a brushed inner lining", "ribbed trims", "a relaxed fit"],
+    "pants": ["a comfortable mid-rise", "five-pocket styling", "a tapered leg", "a little stretch for movement"],
+    "blazer": ["notch lapels", "a half-lined body", "a two-button front", "structured shoulders"],
+    "dress": ["an adjustable waist tie", "a flattering A-line cut", "a hidden side zip", "a fully lined skirt"],
+    "skirt": ["an elastic back waistband", "knife pleats", "a midi length that moves well"],
+    "shoe": ["a cushioned midsole", "a grippy rubber outsole", "a padded collar", "a removable insole"],
+    "boot": ["elastic side panels", "a pull tab", "a stacked heel", "a durable rubber sole"],
+    "heel": ["a 6 cm block heel", "a padded footbed", "an adjustable ankle strap"],
+    "backpack": ["a padded 15.6 inch laptop compartment", "side bottle pockets", "padded shoulder straps"],
+    "tote": ["an inner zip pocket", "reinforced handles", "a magnetic closure"],
+    "crossbody": ["an adjustable strap", "a zip-top closure", "a card slot"],
+    "scarf": ["fringed ends", "a generous 180 cm length"],
+    "belt": ["a brushed metal buckle", "a 3.5 cm width"],
+    "glasses": ["UV400 polarized lenses", "a lightweight frame", "a protective case"],
+    "watch": ["a 40 mm case", "3 ATM water resistance", "a quick-release strap"],
+    "cap": ["an adjustable back strap", "a curved brim", "a soft knit"],
+    "jewel": ["a tarnish-resistant finish", "a secure clasp", "nickel-free metal"],
+    "wallet": ["six card slots", "a full-length bill compartment", "RFID-blocking lining"],
+    "tie": ["a 7 cm width", "a smooth satin finish"],
+    "shorts": ["a built-in liner", "a zip key pocket", "reflective details"],
+    "blanket": ["a soft touch", "machine-washable fabric", "generous sizing"],
+    "cushion": ["a hidden zip", "a soft washed texture"],
+    "candle": ["a 40 hour burn time", "a cotton wick", "a reusable glass jar"],
+    "mug": ["a 350 ml capacity", "dishwasher-safe glaze", "a set of four"],
+    "lamp": ["a linen shade", "an E27 bulb fitting", "an inline switch"],
+    "basket": ["sturdy handles", "a hand-woven finish"],
+    "phone": ["raised camera edges", "a slim profile", "MagSafe-compatible magnets"],
+    "earbuds": ["up to 28 hours with the case", "touch controls", "IPX4 sweat resistance"],
+    "cable": ["fast charging up to 60 W", "a 10,000-bend tested braid"],
+    "powerbank": ["USB-C PD fast charging", "an LED charge indicator", "airline-safe capacity"],
+    "sleeve": ["a padded interior", "a front accessory pocket"],
+    "speaker": ["12 hours of playback", "IPX7 waterproofing", "a built-in microphone"],
+}
+
+REVIEW_SNIPPETS = {
+    5: [("Love it", "Exactly as described and the quality is great for the price."),
+        ("Perfect fit", "Fits true to size and feels really comfortable. Would buy again."),
+        ("Great purchase", "Arrived quickly and looks even better in person."),
+        ("Highly recommend", "Good material, nice finish, and the colour is spot on.")],
+    4: [("Very good", "Really nice, just slightly different shade than the photo."),
+        ("Happy with it", "Good quality overall. Sizing runs a little small, so consider one size up."),
+        ("Solid", "Does the job well and feels durable. Delivery took a day longer than expected.")],
+    3: [("It's okay", "Decent for the price but the fabric is thinner than I hoped."),
+        ("Average", "Fine for everyday use, nothing special.")],
+    2: [("Not great", "The stitching came loose after a few weeks."),
+        ("Disappointed", "The fit was off for me and the colour looked dull.")],
+    1: [("Poor quality", "Did not match the description. I returned it.")],
+}
+
+AUTHORS = ["Nadine K.", "Ali R.", "Camille D.", "Youssef H.", "Rita M.", "Hadi S.", "Julie P.", "Fatima Z.", "Marc A.",
+           "Lina T.", "Omar B.", "Sara E.", "Elie G.", "Chloé L.", "Rami N.", "Maya F.", "Tarek J.", "Nour W."]
